@@ -1,0 +1,32 @@
+baseURL = "https://pursuingz.github.io/igd301-blog/"
+title = "IGD301 - HCI for Mixed Reality"
+locale = "en-US"
+timeZone = "Europe/Paris"
+theme = "PaperMod"
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[markup.highlight]
+noClasses = false
+
+[params]
+mainSections = ["posts"]
+ShowToc = true
+ShowReadingTime = true
+ShowCodeCopyButtons = true
+
+[[menus.main]]
+name = "Posts"
+pageRef = "/posts"
+weight = 10
+
+[[menus.main]]
+name = "Tags"
+pageRef = "/tags"
+weight = 20
+
+[[menus.main]]
+name = "Search"
+pageRef = "/search"
+weight = 30
