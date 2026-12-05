@@ -13,6 +13,8 @@ Because VR headsets block out the physical world, users react to virtual events 
 
 ## Scenario 1: Fast Movements into Static 3D Obstacles
 
+![A player jumps toward a television during a virtual plank walk.](scenario-1-tv.png)
+
 In fast games like boxing or plank-walking experiences, players often throw a full punch into a TV, lunge into a wall, or hit a hanging lamp overhead.
 
 **Why it happens:** Standard boundary grids (like Meta Guardian) mostly check how close you are to a 2D floor line. When someone punches or dives quickly, the warning shows up too late for them to stop. Floor boundaries also miss overhead hazards like lamps or shelves.
@@ -23,6 +25,8 @@ Instead of only checking distance, the headset should factor in controller and h
 The main downside is false alarms in small rooms, so the speed check should only trigger when movement is directed straight toward an obstacle, not parallel to it.
 
 ## Scenario 2: Bystanders or Pets Walking into the Play Area
+
+![A VR player swings a motion controller close to a person standing beside her.](scenario-2-bystander.png)
 
 A different problem happens in shared rooms. Even if the play space starts empty, a roommate, child, or pet can walk in quietly while the user has headphones on. The user cannot see them, and the bystander often misjudges how far the user might swing or step.
 
