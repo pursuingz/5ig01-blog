@@ -2,7 +2,7 @@
 title: "Class Homework 1: VR Fails"
 date: 2026-12-06T00:15:00+01:00
 draft: false
-tags: ["IGD301", "VR", "HCI"]
+tags: ["5IG01", "VR", "HCI"]
 categories: ["Lecture Homework"]
 summary: "Two common VR collision scenarios from real-world fails and practical ways to reduce these risks."
 ---

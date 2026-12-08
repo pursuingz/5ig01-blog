@@ -2,7 +2,7 @@
 title: "Class Homework 2: Perceptual VR"
 date: 2026-12-08T22:08:00+01:00
 draft: false
-tags: ["IGD301", "VR", "HCI", "Perception"]
+tags: ["5IG01", "VR", "HCI", "Perception"]
 categories: ["Lecture Homework"]
 summary: "Notes on two ACM CHI papers using non-visual senses in VR: galvanic vestibular stimulation and fingertip wetness illusions."
 ---

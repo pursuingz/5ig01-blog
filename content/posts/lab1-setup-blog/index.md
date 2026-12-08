@@ -2,8 +2,8 @@
 title = "Lab Homework 1: Setup Blog"
 date = 2026-12-04T00:00:00+01:00
 draft = true
-description = "A record of the IGD301 blog setup, build choices, and troubleshooting."
-tags = ["IGD301", "Hugo", "PaperMod", "GitHub Pages"]
+description = "A record of the 5IG01 blog setup, build choices, and troubleshooting."
+tags = ["5IG01", "Hugo", "PaperMod", "GitHub Pages"]
 +++
 
 ## Build rationale

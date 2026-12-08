@@ -1,4 +1,4 @@
-# IGD301 blog
+# 5IG01 blog
 
 - Keep course posts under content/posts/ as leaf bundles with an index.md and accompanying media.
 - Keep PaperMod as a Git submodule at themes/PaperMod. Initialize it with `git submodule update --init --recursive` after cloning.
