@@ -1,58 +1,85 @@
 ---
 title: "Lecture Homework 3: Three Ideas for Locomotion in VR"
-date: 2027-01-01T15:18:00+01:00
+date: 2027-01-01T17:00:00+01:00
 draft: false
 tags: ["5IG01", "VR", "HCI", "Locomotion"]
 categories: ["Lecture Homework"]
-summary: "Three alternative VR locomotion designs: Iron Man palm-jet thrusters, a head-lean electric unicycle, and World-in-Miniature drag-and-drop."
+summary: "Three alternative VR locomotion designs illustrated with real-world references and interaction sketches: Iron Man palm-jet thrusters, a head-lean electric unicycle, and Polaroid Memory Jump."
 ---
 
-For this homework, I sketched three different VR locomotion ideas, each built around a distinct scenario and goal: full 3D flight for a parkour course, hands-free steering for tool-based tasks, and low-sickness teleportation for large buildings.
+For this assignment, I designed three alternative VR locomotion techniques around three distinct scenarios and goals: 3D flight for a parkour track, hands-free steering when both hands are busy, and low-sickness visual backtracking inside large branching spaces. For each idea, I pair a real-world reference with my own interaction sketch to show both the metaphor and how the system works.
+
+---
 
 ## Idea 1: Iron Man Palm-Jet Thrusters
 
-![Sketch of Iron Man palm-jet VR locomotion](idea1-ironman.jpg)
+**Scenario:** A 3D city parkour and coin-collecting course with curves, uphill ramps, obstacles, and coins floating high above the street.
 
-**Scenario:** A 3D city parkour and coin-collecting course with curves, ramps, obstacles, and floating coins high above the street.
+**Goal:** Make movement fun, physically expressive, and capable of full 3D navigation (especially vertical lift for aerial targets) while keeping motion sickness manageable.
 
-**Goal:** Make navigation fun, physically expressive, and capable of full 3D movement (including vertical lift) while keeping cybersickness under control.
+**User metaphor:** The inspiration is Iron Man's palm thrusters, as seen in *Marvel's Iron Man VR*. Users immediately understand how jet recoil works: pointing both palms backward pushes you forward, pointing downward lifts you into the air, and angling the left and right hands differently lets you bank into turns or brake.
 
-**How it works:**
-The user metaphor is Iron Man's palm thrusters. Pointing both palms backward pushes you forward, pointing downward lifts you up toward aerial coins, and angling the left and right hands differently lets you steer or brake.
+![Marvel's Iron Man VR palm-thruster flight reference](real-idea1-ironman.jpg)
+*Reference for the palm-thruster flight metaphor (Marvel's Iron Man VR, Camouflaj / Sony Interactive Entertainment).*
 
-In Unity, I would read the 6DoF palm vectors from both controllers (`dL`, `dR`) and use analog trigger depth (`0` to `1`) as a throttle, applying the opposite net force to the player's `Rigidbody`. To prevent users from spinning out or getting sick, the camera stays locked to the horizon (no roll or pitch tilting), maximum speed is clamped, and high linear drag brings the user into a smooth hover when they release the triggers. Fast movement also fades in a peripheral FOV vignette alongside scaled controller haptics and jet audio.
+**How it works in Unity:**
+As illustrated in the sketch below, Unity reads the 6DoF palm direction vectors (`dL`, `dR`) from both controllers and uses the analog triggers (`0` to `1`) as a throttle. Pressing the triggers applies the opposite net thrust force `F = -k * (tL * dL + tR * dR)` to the player's `Rigidbody`. Since unconstrained 6DoF flight can easily cause motion sickness or feel slippery, three safeguards are built in:
+
+1. The camera horizon stays locked (no roll or pitch tilting).
+2. Speed is clamped and paired with strong linear drag, so releasing the triggers smoothly slows the player into a stable hover.
+3. Fast flight fades in a peripheral FOV vignette alongside scaled controller haptics and jet audio.
+
+![Sketch of Iron Man palm-jet thrust vectoring and parkour view](idea1-ironman.jpg)
+*Control sketch: dual-controller thrust vectoring (left) and first-person 3D parkour view with aerial coins and anti-sickness FOV vignette (right).*
 
 **Evaluation:**
-I would run a within-subjects comparison against two baselines: standard thumbstick movement with a jump button, and parabolic ray teleportation. Participants would complete the same 3D parkour track (counterbalanced order) while Unity logs completion time, ground and aerial coin capture rate, and collisions. Afterwards, they would fill out enjoyment/immersion ratings (GEQ), the Simulator Sickness Questionnaire (SSQ), and NASA-TLX to check arm fatigue.
+I would run a within-subjects study comparing this technique against two baselines: standard thumbstick smooth locomotion with a jump button, and parabolic ray teleportation. Participants would complete the same 3D parkour course (counterbalanced order) while Unity logs completion time, ground and aerial coin capture rate, and collisions. Afterwards, they would complete enjoyment and immersion ratings (GEQ), the Simulator Sickness Questionnaire (SSQ), and NASA-TLX to check whether keeping arms raised causes noticeable physical fatigue.
+
+---
 
 ## Idea 2: Head-Lean Electric Unicycle
 
-![Sketch of head-lean electric unicycle VR locomotion](idea2-unicycle.jpg)
+**Scenario:** VR environments where both hands need to stay free for other tasks, such as virtual factory inspections, medical or lab training, or carrying tools while navigating long corridors.
 
-**Scenario:** VR environments where both hands need to stay free, such as virtual factory inspections, lab training, or carrying tools while moving through corridors.
+**Goal:** Enable smooth, continuous ground movement completely hands-free without interfering with looking around.
 
-**Goal:** Support smooth, continuous ground movement completely hands-free without interfering with looking around.
+**User metaphor:** Riding an electric unicycle (EUC) or Segway. Just like riding a real electric unicycle, both hands stay free while small shifts of your body center of mass control speed and steering: lean slightly forward to accelerate, shift back to brake, and lean left or right to curve smoothly.
 
-**How it works:**
-The metaphor is riding an electric unicycle or Segway. Leaning your torso forward speeds up, shifting back brakes, and leaning left or right turns smoothly while both hands stay free.
+![Real-world hands-free electric unicycle rider](real-idea2-unicycle.jpg)
+*Real-world reference: hands-free electric unicycle riding driven purely by body balance (Photo via Wikimedia Commons).*
 
-One important engineering detail is not to use headset pitch or roll rotation, because looking down at a tool or glancing sideways would cause accidental movement. Instead, the system records a neutral center position `(x0, z0)` at startup and tracks the 6DoF headset's horizontal position offset `(dx, dz)` relative to that center. An 8 to 10 cm circular deadzone filters out natural sway; beyond that, forward/back offset maps nonlinearly to speed and lateral offset maps to yaw turn rate. A virtual unicycle footplate under the user's feet provides a stable visual anchor to reduce sickness and remind users of safe lean limits (and the same setup can also work seated).
+**How it works in Unity:**
+A common pitfall with head-based steering is mapping headset pitch or roll rotation directly to movement. That couples looking with steering, so glancing down at a tool in your hand would accidentally move you forward. Instead, as shown in the sketch below, the system calibrates a neutral horizontal center `(x0, z0)` at startup and tracks the 6DoF headset's horizontal position offset `(dx, dz)`, keeping head rotation completely free for looking around.
 
-**Evaluation:**
-I would compare this against left-thumbstick smooth locomotion and head-directed steering in a dual-task corridor test where users pick up and inspect objects with both hands while moving. Objective metrics include path deviation, wall hits, concurrent hand-task completion rate, and total time. Subjective measures include NASA-TLX workload, SSQ sickness scores, and short Likert questions on perceived control and balance comfort.
+An 8 to 10 cm circular deadzone filters out small natural sway. Outside the deadzone, forward/back offset maps nonlinearly to speed and lateral offset maps to yaw turn rate. A subtle virtual footplate rendered beneath the user's feet serves as a visual rest frame to reduce sickness and indicate safe lean limits (and the same interaction also works seated).
 
-## Idea 3: World-in-Miniature (WIM) Drag-and-Drop
-
-![Sketch of World-in-Miniature drag-and-drop VR locomotion](idea3-wim.jpg)
-
-**Scenario:** Architectural walkthroughs or inspecting large multi-story buildings (such as hospitals or museums), where users frequently need to jump between floors and occluded rooms.
-
-**Goal:** Keep motion sickness close to zero while preserving strong global spatial orientation across floors.
-
-**How it works:**
-The metaphor is holding a live dollhouse model in your left hand. You look down into the miniature building, pinch the small figurine representing yourself with your right hand, and drop it directly into any room on any floor.
-
-When the user presses a button, a 1:100 real-time cutaway copy of the building appears above the left hand, with a simple toggle to hide upper floors or ceilings. Grabbing the mini-avatar with the right controller checks Unity's `NavMesh` for valid walkable surfaces (showing a green or red halo), and twisting the wrist sets the facing direction on arrival. Releasing the avatar triggers a 200 ms fade-to-black teleport to the mapped world coordinates, eliminating optical flow entirely.
+![Sketch of body-lean hands-free control and top-down deadzone mapping](idea2-unicycle.jpg)
+*Mechanism sketch: body lean with free head rotation and free hands (left), and top-down horizontal HMD offset with an 8 to 10 cm deadzone (right).*
 
 **Evaluation:**
-I would compare WIM against classic parabolic ray teleportation (where users have to move room-by-room and climb stairs) in a three-story building search task. Objective metrics include total search time, number of teleports, and a pointing-to-start angle error test to measure spatial orientation. Subjective evaluation uses SSQ (to confirm near-zero sickness), SUS (System Usability Scale), and perceived spatial clarity ratings.
+I would compare this against standard left-thumbstick locomotion and head-directed gaze steering in a dual-task corridor study where users pick up and inspect objects with both hands while moving. Objective logs would measure path deviation, wall hits, concurrent hand-task completion rate, and total time. Subjective evaluation would use NASA-TLX (cognitive and physical workload), SSQ (motion sickness), and short Likert questions on perceived control and balance comfort.
+
+---
+
+## Idea 3: Polaroid Memory Jump
+
+**Scenario:** Large non-linear puzzle mazes, virtual museums, or multi-room inspections where users explore branching paths and frequently need to backtrack and compare landmarks they visited earlier.
+
+**Goal:** Keep motion sickness close to zero while making multi-point backtracking fast, intuitive, and easy to orient without getting lost.
+
+**User metaphor:** Carrying a magic Polaroid camera. A physical instant print immediately reminds you of a specific place and viewpoint at a single glance. In VR, whenever you reach a useful landmark, you raise both hands in a camera-framing gesture to snap a 3D Polaroid that clips onto your waist belt. Later, no matter how far away you have wandered, you pull that photo up to your eyes and step straight back into that exact view.
+
+![Real-world Polaroid instant print landmark reference](real-idea3-polaroid.jpg)
+*Real-world reference: an analog Polaroid instant print acting as an immediate visual landmark (Photo via Wikimedia Commons).*
+
+**How it works in Unity:**
+As shown in the sketch below, the interaction has two simple steps (paired with short-range teleportation or physical room-scale walking for nearby steps):
+
+1. **Capture Anchor (Snap):** When Unity detects the two-hand framing pose near eye level plus a dual trigger press, a temporary `RenderTexture` camera captures the current view and saves the user's `(Position, Yaw)` onto a grabbable 3D Polaroid card clipped to a curved waist belt (6 to 8 slots, with easy discard for older snapshots).
+2. **Jump Through Photo:** Grabbing a Polaroid from the belt and bringing it within 25 cm of the headset smoothly expands the frame and runs a 200 ms fade-to-black teleport back to the saved `(Position, Yaw)`, with a quick `NavMesh` and collider check beforehand to avoid overlapping dynamic obstacles. Because there is no continuous camera movement, optical flow sickness stays near zero, and the photo itself serves as a natural visual memory cue instead of an abstract menu or text bookmark.
+
+![Sketch of Polaroid Memory Jump capture and pull-to-eyes teleport](idea3-polaroid.jpg)
+*Interaction sketch: two-hand framing gesture saving a 3D snapshot to a waist belt (left), and pulling a photo up to the headset for a 200 ms fade teleport preserving view and heading (right).*
+
+**Evaluation:**
+I would compare Polaroid Memory Jump against classic ray-based teleportation (where users must retrace hallways step by step) and a 2D minimap point-and-teleport baseline in a branching VR museum clue-matching task requiring repeated backtracking across four key rooms. Objective metrics would include backtracking time, total teleport count, wrong turns, and post-jump re-orientation time. Subjective measures would cover SSQ (to confirm near-zero sickness), SUS (usability), GEQ (enjoyment), and short user interviews on the cognitive load of deciding when to snap and manage photos.
